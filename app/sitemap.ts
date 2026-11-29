@@ -19,12 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/service-areas',
     '/projects',
     '/contact',
-    '/careers',
     '/professional-network',
     '/san-diego-flooring-faqs',
     '/blog',
-    '/privacy-policy',
-    '/terms-and-conditions',
   ].map((path) => ({
     url: `${SITE.url}${path}`,
     lastModified: siteLastModified,

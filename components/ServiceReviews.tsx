@@ -10,9 +10,11 @@ type Props = {
   heading: string;
   subheading?: string;
   reviews: ServiceReview[];
+  // 'grid' shows every review as a visible card (no slider)
+  layout?: 'grid';
 };
 
-export default function ServiceReviews({ eyebrow, heading, subheading, reviews }: Props) {
+export default function ServiceReviews({ eyebrow, heading, subheading, reviews, layout }: Props) {
   const [index, setIndex] = useState(0);
   const total = reviews.length;
 
@@ -20,17 +22,61 @@ export default function ServiceReviews({ eyebrow, heading, subheading, reviews }
   const goNext = useCallback(() => setIndex((i) => (i + 1) % total), [total]);
 
   useEffect(() => {
+    if (layout === 'grid') return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft') goPrev();
       else if (e.key === 'ArrowRight') goNext();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [goPrev, goNext]);
+  }, [goPrev, goNext, layout]);
 
   if (total === 0) return null;
-  const r = reviews[index];
-  const meta = r.serviceType || r.location;
+
+  const card = (r: ServiceReview, key: string, hidden?: boolean) => {
+    const meta = r.serviceType || r.location;
+    return (
+      <article className="testimonial reviews-slider-card" key={key} hidden={hidden}>
+        <div className="testimonial-stars-row">
+          <div className="stars">★★★★★</div>
+          {r.source && <span className="testimonial-source">Verified on {r.source}</span>}
+        </div>
+        <p className="testimonial-text">&ldquo;{r.quote}&rdquo;</p>
+        <div className="testimonial-author">
+          <div className="testimonial-avatar">{r.name.charAt(0)}</div>
+          <div className="testimonial-name">
+            <strong>{r.name}</strong>
+            {meta && <span>{meta}</span>}
+            {r.date && <span className="testimonial-date">{r.date}</span>}
+          </div>
+        </div>
+      </article>
+    );
+  };
+
+  const cta = (
+    <div className="testimonials-cta">
+      <a href={SITE.thumbtackUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+        Read All Reviews on Thumbtack
+      </a>
+      <a href="/contact" className="btn btn-outline-orange">Share Your Experience</a>
+    </div>
+  );
+
+  if (layout === 'grid') {
+    return (
+      <section className="section">
+        <div className="container">
+          <div className="section-header center">
+            <h2>{heading}</h2>
+            {subheading && <p>{subheading}</p>}
+          </div>
+          <div className="home-reviews-grid">{reviews.map((r, i) => card(r, r.name + i))}</div>
+          {cta}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="section">
@@ -53,25 +99,9 @@ export default function ServiceReviews({ eyebrow, heading, subheading, reviews }
           </button>
 
           <div className="reviews-slider-track" aria-live="polite">
-            <article className="testimonial reviews-slider-card" key={r.name + index}>
-              <div className="testimonial-stars-row">
-                <div className="stars">★★★★★</div>
-                {r.source && (
-                  <span className="testimonial-source">Verified on {r.source}</span>
-                )}
-              </div>
-
-              <p className="testimonial-text">&ldquo;{r.quote}&rdquo;</p>
-
-              <div className="testimonial-author">
-                <div className="testimonial-avatar">{r.name.charAt(0)}</div>
-                <div className="testimonial-name">
-                  <strong>{r.name}</strong>
-                  {meta && <span>{meta}</span>}
-                  {r.date && <span className="testimonial-date">{r.date}</span>}
-                </div>
-              </div>
-            </article>
+            {/* Every review is in the server HTML so crawlers and AI engines read all of them;
+                only the active one is visible. */}
+            {reviews.map((r, i) => card(r, r.name + i, i !== index))}
           </div>
 
           <button
@@ -98,17 +128,7 @@ export default function ServiceReviews({ eyebrow, heading, subheading, reviews }
           ))}
         </div>
 
-        <div className="testimonials-cta">
-          <a
-            href={SITE.thumbtackUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary"
-          >
-            Read All Reviews on Thumbtack
-          </a>
-          <a href="/contact" className="btn btn-outline-orange">Share Your Experience</a>
-        </div>
+        {cta}
       </div>
     </section>
   );

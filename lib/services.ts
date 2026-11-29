@@ -37,7 +37,7 @@ export type Service = {
   // services are stock/manufacturer photos, and this field exists specifically so the
   // anchor grid doesn't inherit that uncertainty for the services we do have real shots
   // for (currently: carpet, LVP, hardwood, tile — see the "real Zelo photos" section
-  // in CLAUDE.md for why laminate/cork/rubber/VCT don't have one yet).
+  // in the project notes for why laminate/cork/rubber/VCT don't have one yet).
   anchorImage?: string;
   // 2026-09-02: a small strip of additional confirmed-real, confirmed-material job
   // photos rendered on this service's own page (see app/[slug]/page.tsx,
@@ -59,6 +59,8 @@ export type Service = {
   subServices: SubService[];
   stats: ServiceStat[];
   reviews: ServiceReview[];
+  // 'grid' renders every review as a visible card instead of the one-at-a-time slider
+  reviewsLayout?: 'grid';
   faqs: ServiceFaq[];
   blogSlug?: string; // optional internal link
 };
@@ -107,10 +109,10 @@ export const SERVICES: Service[] = [
     realPhotos: [
       { src: '/img/projects/portfolio/zelo-project-17.webp', alt: 'Carpet installed by Zelo Flooring in a bright room' },
     ],
-    metaTitle: 'Carpet Installation San Diego',
+    metaTitle: 'Carpet Installation San Diego CA',
     metaDescription:
-      'Licensed San Diego carpet installation and replacement. Free in-home estimate with samples brought to you, power-stretched installs. Call +1 (619) 777-4334.',
-    lastUpdated: '2026-11-01',
+      'Licensed San Diego carpet installation by CSLB #1083572 pros. Power-stretched installs, 8 lb pad, 1-day turnaround, and Sunbit financing. Call (619) 777-4334.',
+    lastUpdated: '2026-11-29',
     heroChip: 'San Diego, CA',
     heroTagline: 'Power-stretched. Premium pad. No shortcuts.',
     heroBullets: [
@@ -121,38 +123,48 @@ export const SERVICES: Service[] = [
     ],
     primaryKeyword: 'Carpet Installation San Diego',
     heroValueProp:
-      'Power-stretched carpet from trusted brands, installed across San Diego County with a premium pad and free in-home samples.',
+      'Zelo Flooring provides licensed carpet installation in San Diego, CA for bedrooms, stairs, condos, and rental turnovers. Led by CSLB C-15 #1083572 journeyman installer Endri Zelollari, our Mira Mesa crew delivers power-stretched installs, 8 lb rebond pad, old carpet haul-away, written line-item quotes, and Sunbit financing across San Diego County.',
     trustBullets: [
-      'C-15 Licensed CSLB #1083572',
-      '13+ years of journeyman experience',
-      '5.0★ on Thumbtack (34 reviews)',
+      'CSLB C-15 #1083572, licensed, bonded, and insured',
+      '5.0 rated across verified San Diego reviews',
+      'Premium 8 lb rebond pad included',
+      '1-day turnaround for most 3-bedroom homes',
+      'Sunbit financing up to $10,000',
     ],
     subServices: [
-      { id: 'plush', name: 'Plush and Frieze Carpet', blurb: 'Soft underfoot for bedrooms and family rooms. Nylon, polyester, and triexta options with stain warranties from Stainmaster, Mohawk SmartStrand, and Shaw R2X.' },
+      { id: 'plush', name: 'Plush and Saxony Carpet', blurb: 'Dense, soft cut-pile carpet for primary bedrooms, nurseries, and quiet sitting rooms. Nylon, polyester, and triexta options with stain warranties from Stainmaster, Mohawk SmartStrand, and Shaw R2X.' },
+      { id: 'frieze', name: 'Textured and Frieze Carpet', blurb: 'Twisted, durable fibers that hide vacuum tracks and footprints in family hallways and living rooms.' },
       { id: 'berber', name: 'Berber and Loop Carpet', blurb: 'Low-pile berber for hallways, rentals, and high-traffic rooms. Wool blends and nylon level loop, both pet-resistant and easy to vacuum.' },
       { id: 'patterned', name: 'Patterned and Cut-Loop Carpet', blurb: 'Modern patterned and cut-loop styles that hide footprints and vacuum tracks. Great for living rooms with large open sightlines.' },
       { id: 'stairs', name: 'Stair Runner and Wall-to-Wall Stairs', blurb: 'Tightly wrapped stair installs with proper waterfall or French cap finish. Premium pad upgrade standard on stairs for extra cushion and tread life.' },
-      { id: 'commercial', name: 'Commercial and Rental Carpet', blurb: 'Value-priced loop carpet rated for offices, classrooms, and rentals. Quick turnaround between leases for property managers and HOAs.' },
+      { id: 'commercial', name: 'Commercial Glue-Down and Carpet Tile', blurb: 'Direct glue-down carpet and modular carpet tile for San Diego offices, classrooms, retail, and rentals, with after-hours and weekend scheduling and quick turnaround between leases.' },
+      { id: 'restretch', name: 'Carpet Re-Stretching and Seam Repair', blurb: 'Wall-to-wall power-stretching that removes ripples, buckles, and loose or pet-damaged seams without replacing carpet that still has life in it.' },
     ],
     stats: [
       { label: 'Average residential carpet lifespan with proper install', value: '8-15 years', sourceLabel: 'Carpet and Rug Institute', sourceUrl: 'https://carpet-rug.org' },
       { label: 'CA contractor licenses verified by the CSLB', value: '290,000+', sourceLabel: 'CSLB', sourceUrl: 'https://www.cslb.ca.gov' },
     ],
+    // The 6 reviews from the agency's carpet package (2026-11-29), shown as a static grid
+    // (reviewsLayout). Thumbtack blocks automated fetches, so the wording still needs a manual
+    // check against the live profile before deploy. Not in Review JSON-LD by design.
+    reviewsLayout: 'grid',
     reviews: [
-      { name: 'Jennifer K.', location: 'La Jolla, CA', quote: 'Zelo carpeted three bedrooms and the staircase in our La Jolla home. The crew was on time, the seams are completely invisible, and the power stretching made a huge difference compared to our last install years ago.' },
-      { name: 'Robert M.', location: 'El Cajon, CA', quote: 'We needed carpet for a rental property between tenants. Zelo recommended a durable, affordable option and had it installed within a week. Clean job, fair price, tenants love it.' },
-      { name: 'Sarah T.', location: 'Carlsbad, CA', quote: 'Two dogs, kids, and a SmartStrand recommendation from Zelo. Eight months in and the carpet still looks new even with muddy paws. Worth every dollar.' },
+      { name: 'Faramarz R.', location: 'San Diego, CA', serviceType: 'Rental carpet replacement', source: 'Thumbtack', date: 'May 4, 2026', quote: 'Zelo Flooring is one of the better flooring companies I have worked with. Endri was very courteous and professional. We met at my rental, he assessed the scope of work, provided a very fair and competitive estimate, and his team took care of replacing the carpet in less than one day. Quality of workmanship was great.' },
+      { name: 'Hao L.', location: 'San Diego, CA', serviceType: '5-room carpet re-stretching', source: 'Thumbtack', date: 'April 27, 2026', quote: 'Did a great job for carpet re-stretching across 5 rooms. Price is very reasonable.' },
+      { name: 'Bryan K.', location: 'San Diego, CA', serviceType: 'Short-notice carpet replacement', source: 'Thumbtack', quote: 'Endri replaced my carpet on short notice when a lot of other installers were booked a few weeks out. He was easy to work with and did a fantastic job.' },
+      { name: 'Darshil S.', location: 'San Diego, CA', serviceType: 'Vinyl floor repair and carpet installation', source: 'Thumbtack', quote: 'Endri did a perfect job fixing my vinyl and installing carpet. He is very responsible and gives attention to every detail. I highly recommend him for any flooring job.' },
+      { name: 'Dave Z.', location: 'San Diego, CA', serviceType: 'Plush carpet installation in an attic room', source: 'Thumbtack', date: 'April 13, 2024', quote: 'Endri and Zelo Flooring exceeded my expectations. Endri expertly installed carpet in my attic room and wrapped up ahead of schedule. Their professionalism, honesty, and tailored service make Zelo Flooring my top recommendation for quality flooring services.' },
+      { name: 'Jennifer B.', location: 'San Diego, CA', serviceType: 'Commercial Berber stair carpet', source: 'Thumbtack', date: 'June 26, 2024', quote: 'Great installation on commercial Berber stairs using customer-supplied carpet.' },
     ],
+    // Agency's buyer-objection FAQs first (2026-11-29; the install-only one was dropped, client
+    // doesn't want labor-only leads), each with a call CTA in its first
+    // 60 words, then the 3 earlier FAQs that target tracked keywords (commercial carpet
+    // installers near me, stair runner installation near me, the r/sandiego full-home thread).
     faqs: [
-      { q: 'How Long Does a Carpet Installation Job Take?', a: 'A single bedroom is usually 1 to 3 hours. A full home with three or four bedrooms, hallway, and stairs is typically a single full day. We give you a clear timeline before any work begins and schedule around your availability.' },
-      { q: 'Do I Need to Move My Furniture Before You Arrive?', a: 'We move heavy items like beds, dressers, and couches as part of the install. We ask that you clear small items, electronics, breakables, and anything fragile or valuable from the rooms being carpeted.' },
-      { q: 'Why Do You Power-Stretch Carpet Instead of Just Knee-Kicking?', a: 'A power stretcher uses a long mechanical pole to apply consistent force across the entire room, pulling carpet tight to the tack strip. A knee kicker only stretches a few feet at a time. Carpet that is only knee-kicked develops ripples within one to two years, and most manufacturers void the warranty without a power stretch.' },
-      { q: 'What Pad Do You Include? Can I Upgrade?', a: 'Our standard is 8 lb density rebond pad, the minimum most carpet manufacturers require for warranty coverage. Premium 10 lb pad is a common upgrade for stairs and high-traffic areas. We can quote a moisture-barrier pad if your slab has moisture concerns.' },
-      { q: 'Do You Handle Rental Properties and Turnover Work?', a: 'Yes. We carry durable, value-priced options for rentals and run unit-turn projects with quick scheduling between leases. Tell us the unit count and timeline and we will quote.' },
-      { q: 'Does Carpet Replacement Include Removing and Disposing of the Old Carpet and Pad?', a: 'Yes. Every carpet replacement includes old carpet, pad, and tack strip removal and disposal at no extra charge. Your home is clean when we leave, with nothing extra for you to haul away.' },
-      { q: 'Who Offers Carpet Installation Services in San Diego?', a: 'Zelo Flooring provides carpet installation services in San Diego and across the county, from a single bedroom to a full whole-home job. Every install includes power-stretching, a premium 8 lb pad, and old carpet removal in the quote, not as an add-on. We are a CSLB-licensed San Diego carpet installer, bonded and insured.' },
+      { q: 'How Much Does Carpet Installation Cost Per Square Foot in San Diego?', a: 'Carpet installation in San Diego typically costs $3 to $8 per square foot installed, covering the carpet, 8 lb rebond pad, tack strips, seams, and licensed labor. Call (619) 777-4334 for a free in-home estimate. Stairs, furniture moving, old carpet disposal, and subfloor patching are itemized in your written quote.' },
+      { q: 'Do You Power-Stretch Carpet and Remove Old Carpet and Padding?', a: 'Yes. Every wall-to-wall residential install is stretched with a full power stretcher, not just a knee kicker, so it stays free of ripples and buckling. Call (619) 777-4334 for a free estimate. Old carpet tear-out, pad removal, staple pulling, slab edge patching, and haul-away are part of the job.' },
+      { q: 'How Fast Can You Replace Carpet in a 3-Bedroom Home or Rental Property?', a: 'Most 3-bedroom homes, living rooms, and San Diego rental turnovers finish in a single day. Call (619) 777-4334 for the earliest opening. Larger multi-level homes, custom staircases, or jobs that need subfloor squeak repair take 1 to 2 days, and Sunbit financing from $60 to $10,000 is available on qualifying projects.' },
       { q: 'Do You Install Commercial Carpet in San Diego?', a: 'Yes. If you are searching for commercial carpet installers near me, our CSLB-licensed San Diego crew handles offices, classrooms, and rental units directly, call (619) 777-4334 for a commercial quote. We use value-priced loop carpet built for high traffic and can schedule installs after hours or over a weekend to avoid downtime for property managers and HOAs.' },
-      { q: 'How Soon Can You Install Carpet in San Diego?', a: 'Most free in-home estimates are scheduled within 2 to 4 business days, and a full 1,500 sq ft home is carpeted in a single day once you approve the quote. Call (619) 777-4334 any day between 7am and 7pm and ask for the earliest opening.' },
       { q: 'Do You Install Stair Runners in San Diego?', a: 'Yes. If you are searching for stair runner installation near me, we handle it directly, call (619) 777-4334 for a free estimate. Every stair runner and wall-to-wall stair install gets a tightly wrapped waterfall or French cap finish with a premium 10 lb pad upgrade standard, for stairs that hold up under daily traffic.' },
       { q: 'Do You Install Carpet for Full Homes, or Just Quick Apartment Turnovers?', a: 'Full homes and whole-house carpet installation, not high-volume apartment turnovers, is what Zelo is built for, call (619) 777-4334 for a free in-home estimate. We are an owner-led, CSLB-licensed San Diego crew that power-stretches every install with a premium pad and brings real samples to your home, whether the job is in Mira Mesa, Miramar, La Jolla, or anywhere in between. If a big-box store or a quick-turn shop left you unimpressed before, this is the difference an owner-operated crew makes.' },
     ],
@@ -167,7 +179,7 @@ export const SERVICES: Service[] = [
       'Luxury vinyl plank that looks like real hardwood but handles spills, pets, and San Diego sunlight.',
     longDescription: [
       'Luxury vinyl plank is the most popular flooring we install in San Diego - 100% waterproof, scratch resistant, and the realistic wood-look options today are genuinely hard to tell apart from hardwood.',
-      'If you are comparing vinyl flooring in San Diego, CA, Zelo Flooring installs vinyl plank and vinyl tile in homes and small commercial spaces, with slab moisture testing and flatness checks on every job.',
+      'If you are comparing vinyl flooring in San Diego, CA, Zelo Flooring installs luxury vinyl plank and vinyl tile in homes and small commercial spaces, with slab moisture testing and flatness checks on every job.',
     ],
     benefits: [
       '100% waterproof - safe for kitchens and bathrooms',
@@ -185,17 +197,18 @@ export const SERVICES: Service[] = [
     secondaryImage: '/img/projects/lvp-whole-home/after-kitchen-lvp.webp',
     anchorImage: '/img/projects/lvp-whole-home/after-entryway-lvp.webp',
     // Same entryway before and after, per the file's own naming — one of the only
-    // confirmed same-room pairs in the whole photo library (see CLAUDE.md).
+    // confirmed same-room pairs in the whole photo library (see the project notes).
     realPhotos: [
       { src: '/img/projects/lvp-whole-home/before-entryway-old-carpet.webp', alt: 'Entryway before, old carpet' },
       { src: '/img/projects/lvp-whole-home/after-entryway-lvp.webp', alt: 'Same entryway after, new LVP flooring' },
       { src: '/img/projects/lvp-whole-home/after-stairway-lvp.webp', alt: 'LVP flooring installed on a stairway' },
       { src: '/img/projects/lvp-whole-home/after-closet-hallway-lvp.webp', alt: 'LVP flooring installed in a hallway' },
     ],
-    metaTitle: 'Vinyl Plank Flooring San Diego',
+    metaTitle: 'Luxury Vinyl Flooring San Diego',
+    h1: 'Luxury Vinyl Flooring Installation in San Diego, CA',
     metaDescription:
-      'Luxury vinyl plank flooring installation in San Diego, CA. Waterproof SPC and WPC vinyl, slab moisture testing, free in-home estimates. Call +1 (619) 777-4334.',
-    lastUpdated: '2026-10-26',
+      'Vinyl flooring in San Diego installed by a CSLB-licensed crew. Waterproof luxury vinyl plank and tile, slab moisture testing, free in-home estimate. Call +1 (619) 777-4334.',
+    lastUpdated: '2026-11-29',
     heroChip: 'San Diego, CA',
     heroTagline: 'Waterproof. Slab-tested. Manufacturer-spec.',
     heroBullets: [
@@ -204,12 +217,12 @@ export const SERVICES: Service[] = [
       'Click-lock and full-spread glue-down',
       'CSLB Licensed, bonded, and insured',
     ],
-    primaryKeyword: 'Vinyl Plank Flooring San Diego',
+    primaryKeyword: 'Vinyl Flooring San Diego',
     heroValueProp:
-      'Vinyl plank flooring in San Diego, installed with proper slab prep, manufacturer-spec layout, and waterproof luxury vinyl brands that hold up under real life.',
+      'Vinyl flooring in San Diego, installed with proper slab prep, manufacturer-spec layout, and waterproof luxury vinyl plank brands that hold up under real life.',
     trustBullets: [
       'C-15 Licensed CSLB #1083572',
-      '13+ years of journeyman experience',
+      '15 years of journeyman experience',
       '5.0★ on Thumbtack (34 reviews)',
     ],
     subServices: [
@@ -297,7 +310,7 @@ export const SERVICES: Service[] = [
       'NWFA-aligned hardwood installation across San Diego. Solid, engineered, and refinishing of existing hardwood with documented moisture testing and acclimation.',
     trustBullets: [
       'C-15 Licensed CSLB #1083572',
-      '13+ years of journeyman experience',
+      '15 years of journeyman experience',
       '5.0★ on Thumbtack (34 reviews)',
     ],
     subServices: [
@@ -355,7 +368,7 @@ export const SERVICES: Service[] = [
     // 2026-09-02: was laminate-room-install.webp — turned out to be mislabeled, the
     // actual photo is a black-and-white checkerboard commercial VCT/tile hallway, no
     // laminate visible at all. No confirmed real Zelo laminate photo exists yet
-    // (flagged in CLAUDE.md), so swapped for a stock photo that at least accurately
+    // (flagged in the project notes), so swapped for a stock photo that at least accurately
     // shows laminate/wood-look plank.
     image: '/img/laminate-wide-plank.webp',
     secondaryImage: '/img/Water-Resistant-Laminate-Flooring.jpg',
@@ -376,7 +389,7 @@ export const SERVICES: Service[] = [
       'Laminate flooring installed across San Diego with vapor-barrier underlayment, proper expansion gaps, and the brands that actually hold up under daily use.',
     trustBullets: [
       'C-15 Licensed CSLB #1083572',
-      '13+ years of journeyman experience',
+      '15 years of journeyman experience',
       '5.0★ on Thumbtack (34 reviews)',
     ],
     subServices: [
@@ -452,7 +465,7 @@ export const SERVICES: Service[] = [
       'Porcelain, ceramic, and natural stone tile installed across San Diego. Proper substrate prep, waterproofing in wet zones, and tight grout lines on every job.',
     trustBullets: [
       'C-15 Licensed CSLB #1083572',
-      '13+ years of journeyman experience',
+      '15 years of journeyman experience',
       '5.0★ on Thumbtack (34 reviews)',
     ],
     subServices: [
@@ -522,7 +535,7 @@ export const SERVICES: Service[] = [
       'Cork flooring installed across San Diego. Glue-down tile and floating plank from Wicanders, APC, and Globus, with proper slab moisture sealing on every job.',
     trustBullets: [
       'C-15 Licensed CSLB #1083572',
-      '13+ years of journeyman experience',
+      '15 years of journeyman experience',
       '5.0★ on Thumbtack (34 reviews)',
     ],
     subServices: [
@@ -592,7 +605,7 @@ export const SERVICES: Service[] = [
       'Rubber flooring installed across San Diego for home gyms, commercial fitness, garages, and play areas. Right thickness for the application, every job.',
     trustBullets: [
       'C-15 Licensed CSLB #1083572',
-      '13+ years of journeyman experience',
+      '15 years of journeyman experience',
       '5.0★ on Thumbtack (34 reviews)',
     ],
     subServices: [
@@ -661,7 +674,7 @@ export const SERVICES: Service[] = [
       'VCT installed across San Diego for schools, healthcare, retail, and offices. Pattern layouts, cove base, and after-hours scheduling so your space stays open.',
     trustBullets: [
       'C-15 Licensed CSLB #1083572',
-      '13+ years of journeyman experience',
+      '15 years of journeyman experience',
       '5.0★ on Thumbtack (34 reviews)',
     ],
     subServices: [

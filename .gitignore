@@ -9,8 +9,6 @@ build
 *.tsbuildinfo
 next-env.d.ts
 .idea
-.claude/
-CLAUDE.md
 PROGRESS.md
 SCHEDULING.md
 
@@ -20,5 +18,3 @@ SCHEDULING.md
 /public/img/*.mov
 /public/img/*.MOV
 
-# Claude Code files stay local
-CLAUDE.local.md

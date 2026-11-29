@@ -128,7 +128,11 @@ export default function LocationPage({ location }: Props) {
         <div className="location-service-grid">
           {SERVICES.map((s) => (
             <div key={s.slug} className="location-service-card">
-              <h3 className="location-service-title">{s.name}</h3>
+              <Link href={`/${s.slug}`} className="location-service-photo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={s.anchorImage || s.image} alt="" loading="lazy" decoding="async" />
+                <h3 className="location-service-title">{s.name}</h3>
+              </Link>
               <p className="location-service-note">{location.serviceNotes[s.slug]}</p>
             </div>
           ))}

@@ -29,16 +29,20 @@ export const SITE = {
   region: 'CA',
   license: '1083572',
   yearEstablished: 2021, // Zelo Flooring entity founded 2021-10-12 per BBB
-  ownerExperienceYears: 13, // Endri's flooring/journeyman experience
+  // 2026-11-29: client confirmed 15 years (includes Endri's years in Europe before the
+  // 2013 move to the US). Single source: StatsRibbon, trust bullets, About Us, llms.txt.
+  ownerExperienceYears: 15, // Endri's flooring/journeyman experience
   numberOfEmployees: 4,
   hiredCount: 57, // Times hired on Thumbtack
+  // 2026-11-29, client-provided for the homepage stats ribbon.
+  projectsCompleted: 850,
   address: 'San Diego, CA',
   lat: 32.8244879,
   lng: -117.109313,
   gbpUrl: 'https://maps.app.goo.gl/VEvj3qqwEYQSRGLs8',
   tagline: 'San Diego flooring installation',
   description:
-    'Zelo Flooring is a flooring installation company based in San Diego. We have over a decade of journeyman experience installing residential and commercial flooring. We pride ourselves on craftsmanship, communication, and diligence.',
+    'Zelo Flooring is a flooring installation company based in San Diego. We bring 15 years of journeyman experience installing residential and commercial flooring. We pride ourselves on craftsmanship, communication, and diligence.',
   url: 'https://www.zeloflooring.com',
   // Drives sitemap lastmod for static routes. Bump when chrome (header/footer/global schema) changes.
   lastUpdated: '2026-09-13',
@@ -54,6 +58,7 @@ export const SITE = {
     'Cash App',
     'Venmo',
     'Zelle',
+    'Sunbit Financing',
   ] as string[],
   // Profile URLs for sameAs entity linking (helps GEO/AEO and disambiguates the business)
   socials: [
@@ -74,6 +79,8 @@ export const SITE = {
     // sheet.
     'https://www.buildzoom.com/contractor/zelo-flooring',
     'https://www.pinterest.com/zeloflooring/',
+    // 2026-11-29: Houzz profile from the client's agency, confirmed live (HTTP 200).
+    'https://www.houzz.com/pro/webuser-555377046/zelo-flooring',
   ] as string[],
   facebookUrl: 'https://www.facebook.com/ZeloFlooring/',
   instagramUrl: 'https://www.instagram.com/zeloflooring',

@@ -62,6 +62,30 @@ const NEW_2025_PHOTOS = [
 
 const DEFAULT_PHOTOS = [...NEW_2025_PHOTOS, ...PORTFOLIO_PHOTOS];
 
+// Descriptive alt text from each photo's known category (2025-showcase filename prefix,
+// or the material group the portfolio number was sorted into above). Was a generic
+// "Zelo Flooring project N", which tells search engines nothing about the work shown.
+const PORTFOLIO_ALT_BY_NUM: Record<number, string> = Object.fromEntries([
+  ...PORTFOLIO_WOOD_LOOK.map((n) => [n, 'Wood-look plank flooring installed by Zelo Flooring in a San Diego County home']),
+  ...PORTFOLIO_CARPET.map((n) => [n, 'Wall-to-wall carpet installed by Zelo Flooring in a San Diego County home']),
+  ...PORTFOLIO_TILE.map((n) => [n, 'Resilient tile flooring installed by Zelo Flooring in San Diego County']),
+  ...PORTFOLIO_OTHER.map((n) => [n, 'RV interior flooring installed by Zelo Flooring in San Diego County']),
+]);
+const SHOWCASE_ALT: Record<string, string> = {
+  stair: 'Staircase flooring installed by Zelo Flooring in a San Diego County home',
+  room: 'Finished room flooring installed by Zelo Flooring in San Diego County',
+  kitchen: 'Kitchen flooring installed by Zelo Flooring in a San Diego County home',
+  bath: 'Bathroom flooring installed by Zelo Flooring in San Diego County',
+  bed: 'Bedroom flooring installed by Zelo Flooring in a San Diego County home',
+  tile: 'Tile flooring installed by Zelo Flooring in San Diego County',
+};
+function altFor(src: string): string {
+  const portfolio = src.match(/zelo-project-(\d+)/);
+  if (portfolio) return PORTFOLIO_ALT_BY_NUM[Number(portfolio[1])] ?? 'Flooring installed by Zelo Flooring in San Diego County';
+  const showcase = src.match(/2025-showcase\/([a-z]+)-\d+/);
+  return (showcase && SHOWCASE_ALT[showcase[1]]) || 'Flooring installed by Zelo Flooring in San Diego County';
+}
+
 export default function ProjectGallery({
   eyebrow = 'Recent Work',
   heading = 'Recent Zelo Flooring Projects',
@@ -74,7 +98,7 @@ export default function ProjectGallery({
 
   const visible = photos.slice(0, initialCount);
   const hasMore = viewAllHref && photos.length > initialCount;
-  const lightboxPhotos = visible.map((src, i) => ({ src, alt: `Zelo Flooring project ${i + 1}` }));
+  const lightboxPhotos = visible.map((src) => ({ src, alt: altFor(src) }));
 
   return (
     <section className="section section-cream project-gallery-section">
@@ -94,7 +118,7 @@ export default function ProjectGallery({
                 aria-label={`View project photo ${i + 1}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={`Zelo Flooring project ${i + 1}`} width={800} height={800} loading="lazy" decoding="async" />
+                <img src={src} alt={altFor(src)} width={800} height={800} loading="lazy" decoding="async" />
               </button>
             </li>
           ))}

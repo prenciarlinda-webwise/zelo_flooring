@@ -7,7 +7,8 @@ export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: `Privacy policy for ${SITE.name}. How we collect, use, store, and protect customer information submitted through our website, phone, and in-home estimates.`,
   alternates: { canonical: `${SITE.url}/privacy-policy` },
-  robots: { index: true, follow: true },
+  // Out of the sitemap and noindexed (2026-11-29); links on the page still pass.
+  robots: { index: false, follow: true },
 };
 
 const EFFECTIVE_DATE = 'May 6, 2026';
@@ -19,6 +20,7 @@ export default function PrivacyPolicyPage() {
         title="Privacy Policy"
         subtitle={`How ${SITE.name} collects, uses, and protects your information.`}
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]}
+        showTrust={false}
       />
 
       <section className="section">

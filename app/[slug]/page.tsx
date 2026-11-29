@@ -10,10 +10,14 @@ import FinalCTA from '@/components/FinalCTA';
 import LocationPage from '@/components/LocationPage';
 import LinkifyPhone from '@/components/LinkifyPhone';
 import ServicePhotoStrip from '@/components/ServicePhotoStrip';
+import ServiceAnchorGrid from '@/components/ServiceAnchorGrid';
 import { CheckIcon, PinIcon } from '@/components/Icons';
 import { SERVICES, getService } from '@/lib/services';
 import { LOCATIONS, getLocation, MAIN_LOCATION } from '@/lib/locations';
 import { getServiceLocalData } from '@/lib/service-local-data';
+import { CARPET_OFFERS } from '@/lib/pricing';
+import { CarpetCostSection, CarpetDetailSections } from '@/components/CarpetPageSections';
+import { VinylBrandsSection } from '@/components/VinylPageSections';
 import { SITE, SERVICE_AREAS } from '@/lib/areas';
 
 type Params = { params: Promise<{ slug: string }> };
@@ -31,7 +35,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const service = getService(slug);
   if (service) {
     return {
-      title: { absolute: `${service.metaTitle} - ${SITE.phone.replace('+1 ', '')} - ${SITE.name}` },
+      // Carpet drops the phone from its title (agency package 2026-11-29, same as the homepage),
+      // which keeps it under 60 characters; the other services keep the phone for now.
+      title: {
+        absolute:
+          service.slug === 'carpet-flooring-san-diego'
+            ? `${service.metaTitle} - ${SITE.name}`
+            : `${service.metaTitle} - ${SITE.phone.replace('+1 ', '')} - ${SITE.name}`,
+      },
       description: service.metaDescription,
       alternates: { canonical: `${SITE.url}/${service.slug}` },
       openGraph: {
@@ -156,6 +167,8 @@ function renderServicePage(service: ReturnType<typeof getService>) {
   if (!service) return null;
 
   const local = getServiceLocalData(service.slug);
+  const isCarpet = service.slug === 'carpet-flooring-san-diego';
+  const offers = isCarpet ? CARPET_OFFERS : null;
 
   // H1 should carry the "{service} installation {city}" keyword. Most service
   // names end in "Flooring"; "Carpet Installation" already contains the word.
@@ -192,6 +205,25 @@ function renderServicePage(service: ReturnType<typeof getService>) {
     })),
     serviceType: service.shortName + ' Flooring Installation',
     category: `${service.shortName} Flooring`,
+    ...(offers && {
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: `${SITE.city} ${service.shortName} Installation Prices`,
+        itemListElement: offers
+          .filter((o) => o.min !== null)
+          .map((o) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: o.schemaName },
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              priceCurrency: 'USD',
+              minPrice: o.min,
+              maxPrice: o.max,
+              unitText: o.unit === 'step' ? 'per stair step, labor plus material' : 'square foot installed',
+            },
+          })),
+      },
+    }),
     // 2026-09-11: aggregateRating and review were here directly on the Service node.
     // Same fix as renderLocationPage above — Google's URL Inspection flags aggregateRating
     // as a critical "Invalid object type for field <parent_node>" error on Service (not a
@@ -240,9 +272,11 @@ function renderServicePage(service: ReturnType<typeof getService>) {
         defaultProjectType={service.shortName}
       />
 
+      {isCarpet && <CarpetCostSection />}
+
       {/* 2026-09-13 reorg: sub-services breakdown and the local trust/map block now lead,
           right after the hero, mirroring the same "what we offer, then where we are" order
-          just applied to the location pages (see LocationPage.tsx and CLAUDE.md). Everything
+          just applied to the location pages (see LocationPage.tsx and the project notes). Everything
           else keeps its prior relative order below. */}
       <ServiceBreakdown
         eyebrow={`${service.shortName} Services`}
@@ -251,6 +285,9 @@ function renderServicePage(service: ReturnType<typeof getService>) {
         items={service.subServices}
         blogLink={service.blogSlug ? { href: `/blog/${service.blogSlug}`, label: `${service.shortName} pricing and buying guide` } : undefined}
       />
+
+      {isCarpet && <CarpetDetailSections />}
+      {service.slug === 'vinyl-flooring-san-diego' && <VinylBrandsSection />}
 
       {/* TRUST + EMBEDDED MAP */}
       <section className="section section-cream">
@@ -376,30 +413,24 @@ function renderServicePage(service: ReturnType<typeof getService>) {
         eyebrow="Customer Reviews"
         heading={local?.headers.reviewsH2 || `Reviews From San Diego ${service.shortName} Customers`}
         reviews={service.reviews}
+        layout={service.reviewsLayout}
       />
 
-      {/* OTHER FLOORING SERVICES (cross-link image cards) */}
-      <section className="section section-cream">
-        <div className="container">
-          <div className="section-header center">
-            <h2>Other Flooring We Install In San Diego</h2>
-            <p>Eight flooring categories, all installed by the same Zelo team. Tap any service for details, brands, and project guidance.</p>
-          </div>
-          <div className="service-img-cards-grid">
-            {SERVICES.filter((s) => s.slug !== service.slug).map((s) => (
-              <Link key={s.slug} href={`/${s.slug}`} className="service-img-card">
-                <div className="service-img-card-bg" style={{ backgroundImage: `url('${s.image}')` }} aria-hidden="true" />
-                <div className="service-img-card-overlay" aria-hidden="true" />
-                <div className="service-img-card-body">
-                  <span className="service-img-card-tag">San Diego</span>
-                  <h3>{s.name}</h3>
-                  <p>{s.tagline}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* OTHER FLOORING SERVICES (photo tiles, same style as the homepage services grid) */}
+      <ServiceAnchorGrid
+        heading="Other Flooring We Install In San Diego"
+        subheading="Eight flooring categories, all installed by the same Zelo team. Tap any service for details, brands, and project guidance."
+        items={SERVICES.filter((s) => s.slug !== service.slug).map((s) => ({
+          id: s.slug,
+          name: s.shortName,
+          iconKey: s.iconKey,
+          image: s.anchorImage || s.image,
+          description: s.tagline,
+          href: `/${s.slug}`,
+        }))}
+        asAnchors={false}
+        uniform
+      />
 
       {/* NEIGHBORHOODS (moved to bottom) */}
       <section className="section">

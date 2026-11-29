@@ -426,24 +426,55 @@ ul, ol { padding-left: 0; list-style: none; }
     url('/img/projects/lvp-whole-home/after-living-room-lvp.webp') center/cover;
 }
 
-/* ===== PAGE HERO (subpage banner) ===== */
+/* ===== PAGE HERO (subpage banner) =====
+   Same treatment as the homepage .lead-hero: a real job photo at full colour, a dark wood
+   brown scrim behind the text only (top-down on phones, left side from 900px up), and the
+   gold/ember hairline closing the hero. The rolling trust ribbon follows it (TrustMarquee). */
 .page-hero {
-  background: var(--forest);
+  position: relative;
+  background: #26140D;
   color: var(--white);
-  padding: 50px 0 44px;
-  text-align: center;
-  border-bottom: 4px solid var(--gold);
+  overflow: hidden;
+  padding: 56px 0 52px;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
 }
+.page-hero-photo { object-fit: cover; object-position: center; }
+.page-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(38, 20, 13, 0.88) 0%, rgba(38, 20, 13, 0.78) 60%, rgba(38, 20, 13, 0.5) 100%);
+}
+.page-hero::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--terracotta) 50%, var(--gold));
+  z-index: 1;
+}
+.page-hero-inner { position: relative; z-index: 1; width: 100%; }
 .page-hero h1 {
   color: var(--white);
-  font-size: 1.95rem;
-  margin-bottom: 8px;
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  max-width: 760px;
+  margin-bottom: 14px;
 }
 .page-hero p {
-  opacity: 0.85;
-  font-size: 0.96rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.02rem;
+  line-height: 1.6;
   max-width: 620px;
-  margin: 0 auto;
+  margin: 0;
+}
+@media (min-width: 900px) {
+  .page-hero { min-height: 400px; }
+  .page-hero-overlay {
+    background: linear-gradient(95deg, rgba(38, 20, 13, 0.92) 0%, rgba(38, 20, 13, 0.80) 38%, rgba(38, 20, 13, 0.3) 64%, rgba(38, 20, 13, 0) 82%);
+  }
 }
 .breadcrumbs {
   font-size: 0.78rem;
@@ -1366,8 +1397,6 @@ a.trust-ribbon-item:hover { opacity: 0.8; }
   .home-hero-cta { flex-direction: row; }
   .home-hero-image { min-height: 340px; }
 
-  .page-hero { padding: 70px 0 60px; }
-  .page-hero h1 { font-size: 2.4rem; }
 
   .service-icon-grid { gap: 14px; }
   .services-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1469,8 +1498,6 @@ a.trust-ribbon-item:hover { opacity: 0.8; }
     min-height: 540px;
   }
 
-  .page-hero { padding: 80px 0 70px; }
-  .page-hero h1 { font-size: 2.7rem; }
 
   .section { padding: 90px 0; }
   .section-header { margin-bottom: 50px; }
@@ -1615,6 +1642,81 @@ body.nav-open { overflow: hidden; }
 }
 .cost-table tr:nth-child(even) { background: var(--gray-50); }
 .cost-table td strong { color: var(--forest); }
+.cost-table tbody th {
+  background: transparent;
+  color: var(--forest);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.88rem;
+}
+/* Homepage cost table: rows become stacked cards on phones instead of a squeezed
+   4-column grid. Labels come from each cell's data-label attribute. */
+@media (max-width: 640px) {
+  .cost-table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .cost-table-stack, .cost-table-stack tbody, .cost-table-stack tr, .cost-table-stack th, .cost-table-stack td { display: block; width: 100%; }
+  .cost-table-stack tr { border: 1px solid var(--gray-100); margin-bottom: 12px; }
+  .cost-table-stack th, .cost-table-stack td { border: 0; padding: 8px 14px; }
+  .cost-table-stack tbody th { font-size: 1rem; padding-top: 14px; }
+  .cost-table-stack td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gray-500, #6b7280);
+  }
+}
+.home-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+/* Homepage stats ribbon (StatsRibbon.tsx) */
+.stats-ribbon {
+  background: var(--forest);
+  color: var(--white);
+  padding: 28px 0;
+}
+.stats-ribbon-list {
+  list-style: none;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  text-align: center;
+}
+.stats-ribbon-item { display: flex; flex-direction: column; gap: 4px; }
+.stats-ribbon-item + .stats-ribbon-item { border-left: 1px solid rgba(242, 182, 61, 0.35); }
+.stats-ribbon-value {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold);
+}
+.stats-ribbon-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--sage);
+}
+@media (max-width: 480px) {
+  .stats-ribbon { padding: 22px 0; }
+  .stats-ribbon-list { gap: 8px; }
+  .stats-ribbon-label { font-size: 0.7rem; letter-spacing: 0.3px; }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 /* ===== STICKY SIDEBAR ===== */
 .sticky-sidebar {
@@ -2841,6 +2943,22 @@ a.lead-hero-trust-chip:hover {
   .anchor-card-featured > svg:last-child { margin: 0 30px 34px 0; }
 }
 
+/* Uniform variant (ServiceAnchorGrid uniform): same photo tiles, equal size, wrapping and
+   centred so any count (e.g. the 7 "other services" on a service page) leaves no dead cell. */
+.anchor-grid-uniform {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.anchor-grid-uniform .anchor-card { flex: 1 1 100%; height: 230px; }
+@media (min-width: 600px) {
+  .anchor-grid-uniform .anchor-card { flex: 0 0 calc((100% - 14px) / 2); }
+}
+@media (min-width: 960px) {
+  .anchor-grid-uniform .anchor-card { flex: 0 0 calc((100% - 54px) / 4); height: 260px; grid-row: auto; }
+  .anchor-grid-uniform .anchor-card .anchor-card-title { font-size: 1.3rem; }
+}
+
 /* ===== SERVICE PHOTO SLIDER (real job photos on a service page) ===== */
 /* 2026-09-03: was a grid (first auto-fit/centered, before that a fixed 4-column) — any
    grid leaves dead cells whenever the photo count doesn't divide evenly into the column
@@ -2946,20 +3064,50 @@ a.lead-hero-trust-chip:hover {
 .location-service-card {
   background: var(--white);
   border: 1px solid var(--gray-100);
-  border-radius: var(--radius);
-  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
+/* Photo header in the homepage tile style: job photo with the name on a brown fade. */
+.location-service-photo {
+  --tile-shade: 45, 24, 16;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 170px;
+  background: rgb(var(--tile-shade));
+  overflow: hidden;
+}
+.location-service-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.location-service-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(var(--tile-shade), 0.92) 0%, rgba(var(--tile-shade), 0.55) 38%, rgba(var(--tile-shade), 0) 72%);
+}
+.location-service-photo:hover img { transform: scale(1.06); }
 .location-service-title {
-  font-size: 1.05rem;
+  position: relative;
+  z-index: 1;
+  font-size: 1.3rem;
   font-weight: 800;
-  color: var(--forest);
-  margin: 0 0 8px;
+  line-height: 1.15;
+  color: var(--white);
+  margin: 0;
+  padding: 16px 20px;
 }
 .location-service-note {
   font-size: 0.92rem;
   line-height: 1.55;
   color: var(--gray-700);
   margin: 0;
+  padding: 16px 20px 20px;
 }
 
 @media (min-width: 720px) { .breakdown-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -3581,6 +3729,10 @@ a.lead-hero-trust-chip:hover {
   }
   .trust-local-text { justify-content: center; }
   .trust-local-text h3 { font-size: 1.5rem; }
+  /* The map stretches to the text column's height; with a fixed aspect ratio that pushed
+     its width past the container on long service pages (horizontal scroll on desktop). */
+  .trust-local-block > * { min-width: 0; }
+  .trust-local-map { aspect-ratio: auto; min-height: 360px; }
 }
 
 /* ===== TRUST BADGES (BBB / Thumbtack / Top Pro / Yelp / License) ===== */
@@ -4129,3 +4281,5 @@ a.partners-chip:hover { color: var(--forest); border-color: var(--gold); box-sha
   border: 1px solid var(--gray-100);
   box-shadow: none;
 }
+
+.reviews-slider-card[hidden] { display: none; }

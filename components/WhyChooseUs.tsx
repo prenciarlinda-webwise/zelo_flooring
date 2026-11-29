@@ -13,8 +13,8 @@ const REASONS = [
   },
   {
     icon: ToolIcon,
-    title: '13+ Years of Journeyman Experience',
-    desc: 'Owner Endri has installed flooring since 2013, with extensive expertise across LVP, hardwood, tile, carpet, and more.',
+    title: '15 Years of Journeyman Experience',
+    desc: 'Owner Endri brings 15 years of flooring installation, with extensive expertise across LVP, hardwood, tile, carpet, and more.',
   },
   {
     icon: BadgeIcon,

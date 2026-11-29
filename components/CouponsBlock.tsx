@@ -128,7 +128,7 @@ export default function CouponsBlock({ eyebrow, heading, subheading, coupons = D
               <span className="coupon-badge">{c.badge}</span>
               <p className="coupon-title">{c.title}</p>
               <p className="coupon-body">{c.body}</p>
-              {c.expires && <p className="coupon-expires">Expires: {c.expires}</p>}
+              {c.expires && <p className="coupon-expires">Offer ends {c.expires.toLowerCase()}</p>}
               <button
                 type="button"
                 className="btn btn-primary btn-block"

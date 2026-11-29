@@ -12,9 +12,11 @@ type Props = {
   asAnchors?: boolean;
   /** ids of the items shown as large featured tiles (the layout is built for two) */
   featuredIds?: string[];
+  /** equal-size tiles that wrap and centre, for counts other than the homepage's 8 */
+  uniform?: boolean;
 };
 
-export default function ServiceAnchorGrid({ eyebrow, heading, subheading, items, asAnchors = true, featuredIds = [] }: Props) {
+export default function ServiceAnchorGrid({ eyebrow, heading, subheading, items, asAnchors = true, featuredIds = [], uniform = false }: Props) {
   // The grid relies on auto-placement, so DOM order decides the layout: the first featured
   // tile opens the grid, the regular tiles flow around it, and any further featured tile
   // closes the grid (see the band diagram above .anchor-grid in globals.css).
@@ -31,7 +33,7 @@ export default function ServiceAnchorGrid({ eyebrow, heading, subheading, items,
           {subheading && <p>{subheading}</p>}
         </div>
 
-        <div className="anchor-grid">
+        <div className={`anchor-grid${uniform ? ' anchor-grid-uniform' : ''}`}>
           {ordered.map((item) => {
             const href = asAnchors ? `#${item.id}` : (item.href || `#${item.id}`);
             return (

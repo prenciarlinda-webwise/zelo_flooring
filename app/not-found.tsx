@@ -8,6 +8,7 @@ export default function NotFound() {
         title="Page Not Found"
         subtitle="Sorry - the page you're looking for doesn't exist or has moved."
         crumbs={[{ label: 'Home', href: '/' }, { label: '404' }]}
+        showTrust={false}
       />
       <section className="section">
         <div className="container" style={{ textAlign: 'center' }}>

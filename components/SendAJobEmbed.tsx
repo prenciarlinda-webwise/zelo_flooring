@@ -66,8 +66,8 @@ export default function SendAJobEmbed({ title, subtitle }: Props) {
         <div style={{ height: 751 }} aria-hidden="true" />
       )}
       <p className="sendajob-fallback-note">
-        Didn&apos;t see a confirmation after submitting? Call us at{' '}
-        <a href={`tel:${SITE.phoneRaw}`}>{SITE.phone}</a> and we&apos;ll get your estimate started right away.
+        Prefer to talk it through? Call us at{' '}
+        <a href={`tel:${SITE.phoneRaw}`}>{SITE.phone}</a>, daily 7am to 7pm, and we&apos;ll book your free estimate on the spot.
       </p>
     </>
   );

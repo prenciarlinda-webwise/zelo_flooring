@@ -7,7 +7,8 @@ export const metadata: Metadata = {
   title: 'Terms and Conditions',
   description: `Terms and conditions for using ${SITE.name} services and website. Estimates, deposits, scheduling, warranties, and payment terms for flooring installation in San Diego.`,
   alternates: { canonical: `${SITE.url}/terms-and-conditions` },
-  robots: { index: true, follow: true },
+  // Out of the sitemap and noindexed (2026-11-29); links on the page still pass.
+  robots: { index: false, follow: true },
 };
 
 const EFFECTIVE_DATE = 'May 6, 2026';
@@ -19,6 +20,7 @@ export default function TermsPage() {
         title="Terms and Conditions"
         subtitle={`The terms that govern use of the ${SITE.name} website and our flooring services.`}
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Terms and Conditions' }]}
+        showTrust={false}
       />
 
       <section className="section">

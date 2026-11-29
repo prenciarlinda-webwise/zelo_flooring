@@ -50,10 +50,10 @@ export const SERVICE_LOCAL_DATA: Record<string, ServiceLocalData> = {
     headers: {
       cityContextH2: 'Carpet Flooring In San Diego, CA',
       considerationsH3: 'Before You Carpet A San Diego Home',
-      subServicesH2: 'Carpet Installation San Diego',
+      subServicesH2: 'Carpet Styles and Installation Services We Handle',
       trustH3: 'Trusted Carpet Installation Services In San Diego, CA',
-      reviewsH2: 'What San Diego Customers Say About Their Carpet',
-      faqH2: 'Carpet In San Diego, CA FAQs Answered',
+      reviewsH2: 'Verified 5-Star San Diego Carpet Installation Reviews',
+      faqH2: 'San Diego Carpet Installation Questions Answered',
       finalCtaH3: 'Get A Free Carpet Installation Quote',
     },
   },
@@ -81,7 +81,7 @@ export const SERVICE_LOCAL_DATA: Record<string, ServiceLocalData> = {
       'We install rigid-core SPC and WPC from Shaw, Mohawk, COREtec, and Mannington. Manufacturer warranties on these lines require the prep steps we already include. CSLB Lic #1083572. Bonded and insured for residential and commercial vinyl flooring installation across San Diego County. Office hours daily, 7am to 7pm.',
     ],
     headers: {
-      cityContextH2: 'Luxury Vinyl Plank Flooring Across San Diego County',
+      cityContextH2: 'Vinyl Flooring In San Diego, CA',
       considerationsH3: 'Slab, Climate, And LVP Choices In San Diego',
       subServicesH2: 'Vinyl Plank and Vinyl Tile Options We Install In San Diego',
       trustH3: 'Local Vinyl Plank Installers In San Diego',

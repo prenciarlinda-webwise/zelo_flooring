@@ -38,7 +38,7 @@ export default function Header() {
           <div className="top-bar-right">
             <span><ClockIcon size={14} /> Open daily 7a-7p</span>
             <span className="divider" />
-            <span>Lic: {SITE.license}</span>
+            <span>CSLB #{SITE.license}</span>
           </div>
         </div>
       </div>

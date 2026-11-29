@@ -13,7 +13,7 @@ const phone = SITE.phone.replace('+1 ', '');
 const facts = () => [
   `- Phone: ${phone} (open daily 7:00am to 7:00pm)`,
   `- Book: free in-home estimate, request at ${url('/contact')} or call ${phone}`,
-  `- Owner: ${SITE.owner.name}, owner and lead installer, ${SITE.ownerExperienceYears} years of journeyman experience, in the trade since ${SITE.owner.inUSSince}`,
+  `- Owner: ${SITE.owner.name}, owner and lead installer, ${SITE.ownerExperienceYears} years of journeyman experience, in the US since ${SITE.owner.inUSSince}`,
   `- License: CSLB #${SITE.license} (C-15 Flooring and Floor Covering Contractor), bonded and insured`,
   `- Reviews: ${SITE.rating.value.toFixed(1)} stars from ${SITE.rating.count} reviews on Thumbtack; Thumbtack Top Pro 2023, 2024, 2025; BBB A+ accredited since 2022`,
   `- Service area: San Diego County. Mobile contractor, no public showroom`,

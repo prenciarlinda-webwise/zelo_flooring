@@ -11,6 +11,9 @@ type Props = {
    * county-wide instead of one city — since the homepage can't reasonably carry all 13
    * cities' worth of hyper-local landmark detail. */
   intro?: string[];
+  /** Area names to leave out of the link grid (homepage drops 'San Diego' so it doesn't
+   * point its own head term at /flooring-san-diego). */
+  excludeAreas?: string[];
 };
 
 // Phase 1 neighborhood combo URL pattern: /flooring-{slug}
@@ -18,7 +21,7 @@ function neighborhoodSlug(name: string) {
   return 'flooring-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-export default function ServiceAreaLinks({ eyebrow, heading, subheading, intro }: Props) {
+export default function ServiceAreaLinks({ eyebrow, heading, subheading, intro, excludeAreas = [] }: Props) {
   return (
     <section className="section service-area-links">
       <div className="container">
@@ -34,7 +37,7 @@ export default function ServiceAreaLinks({ eyebrow, heading, subheading, intro }
                 <p key={i}>{p}</p>
               ))}
               <p>
-                Phone: <a href={`tel:${SITE.phoneRaw}`}>{SITE.phone}</a>
+                Call <a href={`tel:${SITE.phoneRaw}`}>{SITE.phone}</a>
               </p>
               <p className="trust-local-address">{SITE.address}</p>
             </div>
@@ -51,7 +54,7 @@ export default function ServiceAreaLinks({ eyebrow, heading, subheading, intro }
         )}
 
         <div className="area-links-grid">
-          {SERVICE_AREAS.map((area) => (
+          {SERVICE_AREAS.filter((area) => !excludeAreas.includes(area.name)).map((area) => (
             <Link key={area.name} href={`/${neighborhoodSlug(area.name)}`} className="area-link-card">
               <PinIcon size={16} />
               <span>{area.name}</span>

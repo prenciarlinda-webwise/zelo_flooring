@@ -46,6 +46,17 @@ export default function AnalyticsListener() {
         return;
       }
 
+      // Financing interest, deliberately not a Key Event so lead counts stay clean.
+      if (href.includes('sunbit.com')) {
+        track('financing_prequal_click', { page_path: window.location.pathname, link_url: href });
+        return;
+      }
+
+      if (href.includes('klikoom.com')) {
+        track('klikoom_footer_click', { page_path: window.location.pathname, link_url: href });
+        return;
+      }
+
       // Outbound profile/social clicks (BBB, Yelp, Thumbtack, FB, IG, MapQuest, CSLB)
       const platform = identifyPlatform(href);
       if (platform) {

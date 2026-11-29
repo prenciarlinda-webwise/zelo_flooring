@@ -10,7 +10,7 @@ import { SITE } from '@/lib/areas';
 
 export const metadata: Metadata = {
   title: 'About Us - San Diego Flooring Contractors',
-  description: `Learn about ${SITE.name}, a San Diego flooring installation company with over a decade of journeyman experience. C-15 licensed (CSLB #${SITE.license}), bonded, insured, and BBB Accredited A+. Owner: Endri.`,
+  description: `Learn about ${SITE.name}, a San Diego flooring installation company with 15 years of journeyman experience. C-15 licensed (CSLB #${SITE.license}), bonded, insured, and BBB Accredited A+. Owner: Endri.`,
   alternates: { canonical: `${SITE.url}/about-us` },
 };
 
@@ -27,7 +27,7 @@ export default function AboutPage() {
         eyebrow="Our Story"
         title="A Trusted San Diego Flooring Installation Company"
         paragraphs={[
-          `${SITE.name} is a flooring installation company based in ${SITE.city}. We have over a decade of journeyman experience installing residential and commercial flooring. We pride ourselves on craftsmanship, communication, and diligence.`,
+          `${SITE.name} is a flooring installation company based in ${SITE.city}. We bring 15 years of journeyman experience installing residential and commercial flooring. We pride ourselves on craftsmanship, communication, and diligence.`,
           `The Zelo Flooring business was founded in October 2021 as a sole proprietorship and has been BBB Accredited with an ${SITE.bbb.rating} rating since October 2022. We bring extensive experience across LVP, carpet, hardwood, laminate, tile, cork, rubber, VCT, self-leveling, and more.`,
         ]}
         bullets={[
@@ -45,7 +45,7 @@ export default function AboutPage() {
         eyebrow="Meet the Owner"
         title={`${SITE.owner.name}, Owner of Zelo Flooring`}
         paragraphs={[
-          `${SITE.owner.name} relocated from Europe to the United States in ${SITE.owner.inUSSince} and has worked in installation services ever since, ${SITE.ownerExperienceYears} years of journeyman flooring experience and counting. Honesty, reliability, trustworthiness, and punctuality are the standards he holds every job to.`,
+          `${SITE.owner.name} relocated from Europe to the United States in ${SITE.owner.inUSSince} and brings ${SITE.ownerExperienceYears} years of journeyman flooring experience to every job. Honesty, reliability, trustworthiness, and punctuality are the standards he holds every job to.`,
           `Endri personally holds California ${SITE.licenseDetails.classification} ${SITE.licenseDetails.classificationName} License #${SITE.licenseDetails.number}, verified by the ${SITE.licenseDetails.issuerAcronym} on April 7, 2026 and valid through December 1, 2027. He completed a national background check through Thumbtack on October 14, 2021.`,
         ]}
         bullets={[

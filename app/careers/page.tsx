@@ -5,6 +5,8 @@ import InstallerApplicationForm from '@/components/InstallerApplicationForm';
 import { SITE } from '@/lib/areas';
 
 export const metadata: Metadata = {
+  // Out of the sitemap and noindexed (2026-11-29): recruiting page, not a customer search target.
+  robots: { index: false, follow: true },
   title: 'Careers - Join the Zelo Flooring Installer Network',
   description: `Apply to work with ${SITE.name} as an independent flooring installer or subcontractor crew serving San Diego County. CSLB C-15 licensed, bonded, and insured.`,
   alternates: { canonical: `${SITE.url}/careers` },

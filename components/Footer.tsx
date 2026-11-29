@@ -23,7 +23,7 @@ export default function Footer() {
           </p>
           <div className="license">
             <strong>LICENSED · BONDED · INSURED</strong>
-            CSLB Lic: {SITE.license}
+            CSLB License #{SITE.license}
           </div>
         </div>
 
@@ -58,7 +58,7 @@ export default function Footer() {
           <p><PhoneIcon size={14} /> <a href={`tel:${SITE.phoneRaw}`}>{SITE.phone}</a></p>
           <p><PinIcon size={14} /> {SITE.address}</p>
           <p style={{ marginTop: 14, fontSize: '0.82rem', opacity: 0.85 }}>
-            <strong style={{ color: 'white' }}>Hours:</strong><br />
+            <strong style={{ color: 'white' }}>Hours</strong><br />
             {SITE.hoursDisplay}
           </p>
           <div className="socials" aria-label="Zelo Flooring on social media and review sites">
@@ -133,7 +133,7 @@ export default function Footer() {
             <span aria-hidden="true">·</span>
             <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
           </p>
-          <p>Built by <a href="https://www.klikoom.com/" target="_blank" rel="nofollow noopener noreferrer" title="Klikoom - Home Services Marketing Agency">Klikoom - Home Services Marketing Agency</a></p>
+          <p>Built by <a href="https://www.klikoom.com/?utm_source=client_footer&utm_medium=referral&utm_campaign=zelo-flooring" target="_blank" rel="nofollow noopener noreferrer" title="Klikoom - Home Services Marketing Agency">Klikoom - Home Services Marketing Agency</a></p>
         </div>
       </div>
     </footer>

@@ -11,6 +11,7 @@ import EstimateModalProvider from '@/components/EstimateModalProvider';
 import WanderingEstimatePopup from '@/components/WanderingEstimatePopup';
 import { SITE, SERVICE_AREAS } from '@/lib/areas';
 import { SERVICES } from '@/lib/services';
+import { INSTALLED_PRICING } from '@/lib/pricing';
 
 const GTM_ID = 'GTM-PCPP9MW5';
 
@@ -30,12 +31,14 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `Flooring Installation San Diego, CA - ${SITE.phone.replace('+1 ', '')} - ${SITE.name}`,
+    // 2026-11-29: shortened to 50 chars (was 68 with the phone, which cut the brand off
+    // in mobile results). Homepage owns "flooring installation San Diego".
+    default: `Flooring Installation San Diego CA - ${SITE.name}`,
     template: `%s - ${SITE.name}`,
   },
-  description: `Licensed San Diego flooring installers (CSLB #1083572). Carpet, vinyl, hardwood, laminate, tile, cork, rubber, VCT. Free estimate. Call ${SITE.phone}.`,
+  description: `Licensed San Diego flooring installers (CSLB #${SITE.license}). LVP, carpet, hardwood, and tile, with financing up to $10,000. Call ${SITE.phone.replace('+1 ', '')}.`,
   openGraph: {
-    title: `Flooring Installation San Diego, CA - ${SITE.name}`,
+    title: `Flooring Installation San Diego CA - ${SITE.name}`,
     description:
       'Flooring installation in San Diego. C-15 licensed, BBB Accredited A+, Thumbtack Top Pro 2023-2025. Free in-home estimates.',
     url: SITE.url,
@@ -219,6 +222,17 @@ const businessGraph = {
             description: s.description,
             url: `${SITE.url}/${s.slug}`,
           },
+          ...(INSTALLED_PRICING[s.slug]
+            ? {
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  priceCurrency: 'USD',
+                  minPrice: INSTALLED_PRICING[s.slug].min,
+                  maxPrice: INSTALLED_PRICING[s.slug].max,
+                  unitText: 'square foot installed',
+                },
+              }
+            : {}),
         })),
       },
     },

@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import ContactCTA from '@/components/ContactCTA';
+import ServiceAnchorGrid from '@/components/ServiceAnchorGrid';
 import { SERVICES } from '@/lib/services';
-import { ServiceIcon, ArrowIcon } from '@/components/Icons';
 import { SITE } from '@/lib/areas';
 
 export const metadata: Metadata = {
@@ -21,27 +20,20 @@ export default function ServicesPage() {
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
       />
 
-      <section className="section">
-        <div className="container">
-          <div className="services-grid">
-            {SERVICES.map((s) => (
-              <article key={s.slug} className="service-card">
-                <div className="service-card-img" style={{ backgroundImage: `url('${s.image}')` }} />
-                <div className="service-card-body">
-                  <div className="service-card-icon">
-                    <ServiceIcon name={s.iconKey} size={24} />
-                  </div>
-                  <h3>{s.name}</h3>
-                  <p>{s.description}</p>
-                  <Link href={`/${s.slug}`} className="service-card-link">
-                    Learn More <ArrowIcon size={14} />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceAnchorGrid
+        heading="Every Flooring Type We Install"
+        subheading="Eight flooring services for San Diego homes and businesses, all installed by the same licensed Zelo team. Tap a service for pricing, brands, and project details."
+        items={SERVICES.map((s) => ({
+          id: s.slug,
+          name: s.shortName,
+          iconKey: s.iconKey,
+          image: s.anchorImage || s.image,
+          description: s.description,
+          href: `/${s.slug}`,
+        }))}
+        asAnchors={false}
+        featuredIds={['carpet-flooring-san-diego', 'vinyl-composition-tile-flooring-san-diego']}
+      />
 
       <ContactCTA heading="Not Sure Which Flooring is Right for You?" />
     </>
