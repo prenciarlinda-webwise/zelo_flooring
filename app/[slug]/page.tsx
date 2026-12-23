@@ -15,9 +15,9 @@ import { CheckIcon, PinIcon } from '@/components/Icons';
 import { SERVICES, getService } from '@/lib/services';
 import { LOCATIONS, getLocation, MAIN_LOCATION } from '@/lib/locations';
 import { getServiceLocalData } from '@/lib/service-local-data';
-import { CARPET_OFFERS } from '@/lib/pricing';
+import { SERVICE_OFFERS } from '@/lib/pricing';
 import { CarpetCostSection, CarpetDetailSections } from '@/components/CarpetPageSections';
-import { VinylBrandsSection } from '@/components/VinylPageSections';
+import { VinylCostSection, VinylDetailSections } from '@/components/VinylPageSections';
 import { SITE, SERVICE_AREAS } from '@/lib/areas';
 
 type Params = { params: Promise<{ slug: string }> };
@@ -35,11 +35,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const service = getService(slug);
   if (service) {
     return {
-      // Carpet drops the phone from its title (agency package 2026-11-29, same as the homepage),
+      // Carpet and vinyl drop the phone from their titles (agency package 2026-11-29, same as the homepage),
       // which keeps it under 60 characters; the other services keep the phone for now.
       title: {
         absolute:
-          service.slug === 'carpet-flooring-san-diego'
+          ['carpet-flooring-san-diego', 'vinyl-flooring-san-diego'].includes(service.slug)
             ? `${service.metaTitle} - ${SITE.name}`
             : `${service.metaTitle} - ${SITE.phone.replace('+1 ', '')} - ${SITE.name}`,
       },
@@ -168,7 +168,8 @@ function renderServicePage(service: ReturnType<typeof getService>) {
 
   const local = getServiceLocalData(service.slug);
   const isCarpet = service.slug === 'carpet-flooring-san-diego';
-  const offers = isCarpet ? CARPET_OFFERS : null;
+  const isVinyl = service.slug === 'vinyl-flooring-san-diego';
+  const offers = SERVICE_OFFERS[service.slug] ?? null;
 
   // H1 should carry the "{service} installation {city}" keyword. Most service
   // names end in "Flooring"; "Carpet Installation" already contains the word.
@@ -273,6 +274,7 @@ function renderServicePage(service: ReturnType<typeof getService>) {
       />
 
       {isCarpet && <CarpetCostSection />}
+      {isVinyl && <VinylCostSection />}
 
       {/* 2026-09-13 reorg: sub-services breakdown and the local trust/map block now lead,
           right after the hero, mirroring the same "what we offer, then where we are" order
@@ -287,7 +289,7 @@ function renderServicePage(service: ReturnType<typeof getService>) {
       />
 
       {isCarpet && <CarpetDetailSections />}
-      {service.slug === 'vinyl-flooring-san-diego' && <VinylBrandsSection />}
+      {isVinyl && <VinylDetailSections />}
 
       {/* TRUST + EMBEDDED MAP */}
       <section className="section section-cream">

@@ -114,3 +114,19 @@ export const CARPET_OFFERS: ServiceOffer[] = [
   { label: 'Staircases and Carpet Runners', schemaName: 'Staircase Carpet and Runner Installation', min: 15, max: 45, unit: 'step', timeline: 'Half day to 1 day', included: 'Waterfall or bullnose wrapping, $15 to $30 per straight step and $25 to $45 per winding step' },
   { label: 'Carpet Re-Stretching and Seam Repair', schemaName: 'Carpet Re-Stretching and Seam Repair', min: null, max: null, unit: 'sq ft', timeline: '2 to 4 hours', included: 'Wall-to-wall power-stretching to remove ripples, buckles, and loose seams' },
 ];
+
+// Vinyl page price rows (2026-11-29), same contract as CARPET_OFFERS. Every figure comes from
+// the vinyl-plank-flooring-cost blog: SPC $4 to $8, WPC $5 to $9.50, glue-down $4.50 to $9,
+// premium thick SPC $10 to $16, and self-leveling $1 to $3 (also in the vinyl cost FAQ).
+export const VINYL_OFFERS: ServiceOffer[] = [
+  { label: 'Rigid-Core SPC Vinyl Plank', schemaName: 'Rigid-Core SPC Luxury Vinyl Plank Installation', min: 4, max: 8, unit: 'sq ft', timeline: '2 to 3 days for 1,000 to 1,500 sq ft', included: 'Slab moisture test, flatness check, underlayment, click-lock install, transitions' },
+  { label: 'WPC Vinyl Plank', schemaName: 'WPC Luxury Vinyl Plank Installation', min: 5, max: 9.5, unit: 'sq ft', timeline: '2 to 3 days', included: 'Thicker, softer core for upper floors and condos, sound underlayment' },
+  { label: 'Glue-Down LVP and Vinyl Tile', schemaName: 'Glue-Down Luxury Vinyl Plank and Vinyl Tile Installation', min: 4.5, max: 9, unit: 'sq ft', timeline: '2 to 4 days', included: 'Full-spread adhesive on a prepped slab, no expansion gaps, commercial-rated' },
+  { label: 'Premium Thick SPC (20 to 28 mil)', schemaName: 'Premium Commercial-Rated SPC Vinyl Plank Installation', min: 10, max: 16, unit: 'sq ft', timeline: '2 to 3 days', included: 'Pet and rental grade wear layer, moisture test, flatness check, underlayment' },
+  { label: 'Slab Grinding and Self-Leveling', schemaName: 'Concrete Slab Grinding and Self-Leveling Before Vinyl Plank', min: 1, max: 3, unit: 'sq ft', timeline: 'Adds half a day to 1 day', included: 'Grinding high spots, patching, or pouring self-leveler to the 3/16 inch over 10 ft spec' },
+];
+
+export const SERVICE_OFFERS: Record<string, ServiceOffer[]> = {
+  'carpet-flooring-san-diego': CARPET_OFFERS,
+  'vinyl-flooring-san-diego': VINYL_OFFERS,
+};

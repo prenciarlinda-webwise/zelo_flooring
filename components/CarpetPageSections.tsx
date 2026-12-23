@@ -1,6 +1,7 @@
 import { SITE } from '@/lib/areas';
 import { CARPET_OFFERS, INSTALLED_PRICING, formatPrice } from '@/lib/pricing';
 import FinancingSection from '@/components/FinancingSection';
+import { OfferTable, CredentialsTable } from '@/components/ServiceCostParts';
 
 // Carpet-only sections from the agency's full carpet package (2026-11-29). Prices come from
 // lib/pricing.ts (CARPET_OFFERS and INSTALLED_PRICING) and match the cost-to-install-carpet blog,
@@ -44,35 +45,7 @@ export function CarpetCostSection() {
           tear-out, stair labor, and subfloor prep before installation day, with no markup hidden inside a
           &ldquo;free installation&rdquo; offer.
         </p>
-        <div style={{ overflowX: 'auto' }}>
-          <table className="cost-table cost-table-stack">
-            <caption className="sr-only">Installed carpet cost per square foot in San Diego by carpet type</caption>
-            <thead>
-              <tr>
-                <th scope="col">Carpet Type or Service</th>
-                <th scope="col">Installed Cost in San Diego</th>
-                <th scope="col">Typical Timeline</th>
-                <th scope="col">Included by Zelo Flooring</th>
-              </tr>
-            </thead>
-            <tbody>
-              {CARPET_OFFERS.map((o) => (
-                <tr key={o.label}>
-                  <th scope="row">{o.label}</th>
-                  <td data-label="Installed Cost in San Diego">
-                    <strong>
-                      {o.min === null || o.max === null
-                        ? 'Flat quote after inspection'
-                        : `${formatPrice(o.min)} to ${formatPrice(o.max)} per ${o.unit === 'step' ? 'step' : 'sq ft installed'}`}
-                    </strong>
-                  </td>
-                  <td data-label="Typical Timeline">{o.timeline}</td>
-                  <td data-label="Included by Zelo Flooring">{o.included}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <OfferTable offers={CARPET_OFFERS} firstCol="Carpet Type or Service" caption="Installed carpet cost per square foot in San Diego by carpet type" />
 
         <div className="section-header center" style={{ marginTop: 48 }}>
           <h2>San Diego Carpet Installation Cost by Room Size and Fiber Type</h2>
@@ -132,42 +105,11 @@ export function CarpetCostSection() {
           Totals include carpet, 8 lb pad, and labor. Exact pricing comes from a free in-home measure.
         </p>
 
-        <h3 style={{ marginTop: 40, textAlign: 'center' }}>Zelo Flooring Carpet Credentials at a Glance</h3>
-        <div style={{ overflowX: 'auto' }}>
-          <table className="cost-table">
-            <caption className="sr-only">Zelo Flooring license, ratings, and carpet installation details</caption>
-            <tbody>
-              <tr><th scope="row">Company</th><td>{SITE.name}, a {SITE.numberOfEmployees}-person San Diego flooring crew</td></tr>
-              <tr><th scope="row">Owner and Lead Installer</th><td>Endri Zelollari, {SITE.ownerExperienceYears} years installing floors</td></tr>
-              <tr>
-                <th scope="row">California License</th>
-                <td>
-                  <a href={SITE.licenseDetails.issuerUrl} target="_blank" rel="noopener noreferrer">CSLB</a>{' '}
-                  {SITE.licenseDetails.classification} {SITE.licenseDetails.classificationName} #{SITE.license}, bonded and insured
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Rating</th>
-                <td>
-                  {SITE.rating.value.toFixed(1)} stars across{' '}
-                  <a href={SITE.thumbtackUrl} target="_blank" rel="noopener noreferrer">{SITE.rating.count} Thumbtack reviews</a>,
-                  plus 5.0 stars on Google
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Accreditation</th>
-                <td>
-                  <a href={SITE.bbbUrl} target="_blank" rel="noopener noreferrer">BBB A+ accredited</a> since 2022, Thumbtack
-                  Top Pro 2023 to 2025, hired {SITE.hiredCount}+ times through Thumbtack
-                </td>
-              </tr>
-              <tr><th scope="row">Installed Carpet Range</th><td>{formatPrice(CARPET.min)} to {formatPrice(CARPET.max)} per sq ft with 8 lb rebond pad</td></tr>
-              <tr><th scope="row">Financing</th><td>Sunbit pay-over-time plans from $60 to $10,000</td></tr>
-              <tr><th scope="row">Based In</th><td>Mira Mesa, San Diego, serving all of San Diego County</td></tr>
-              <tr><th scope="row">Phone and Hours</th><td><a href={`tel:${SITE.phoneRaw}`}>{PHONE}</a>, daily 7am to 7pm</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <CredentialsTable
+          title="Zelo Flooring Carpet Credentials at a Glance"
+          rangeLabel="Installed Carpet Range"
+          rangeValue={`${formatPrice(CARPET.min)} to ${formatPrice(CARPET.max)} per sq ft with 8 lb rebond pad`}
+        />
       </div>
     </section>
   );

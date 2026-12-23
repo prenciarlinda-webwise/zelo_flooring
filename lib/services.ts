@@ -207,7 +207,7 @@ export const SERVICES: Service[] = [
     metaTitle: 'Luxury Vinyl Flooring San Diego',
     h1: 'Luxury Vinyl Flooring Installation in San Diego, CA',
     metaDescription:
-      'Vinyl flooring in San Diego installed by a CSLB-licensed crew. Waterproof luxury vinyl plank and tile, slab moisture testing, free in-home estimate. Call +1 (619) 777-4334.',
+      'Vinyl flooring in San Diego installed by a CSLB-licensed crew. Waterproof SPC and WPC plank, slab moisture testing, and Sunbit financing. Call (619) 777-4334.',
     lastUpdated: '2026-11-29',
     heroChip: 'San Diego, CA',
     heroTagline: 'Waterproof. Slab-tested. Manufacturer-spec.',
@@ -219,11 +219,13 @@ export const SERVICES: Service[] = [
     ],
     primaryKeyword: 'Vinyl Flooring San Diego',
     heroValueProp:
-      'Vinyl flooring in San Diego, installed with proper slab prep, manufacturer-spec layout, and waterproof luxury vinyl plank brands that hold up under real life.',
+      'Zelo Flooring provides licensed vinyl flooring installation in San Diego, CA for kitchens, bathrooms, whole homes, and condos. Led by CSLB C-15 #1083572 journeyman installer Endri Zelollari, our Mira Mesa crew installs waterproof SPC and WPC luxury vinyl plank with slab moisture testing, flatness checks, written line-item quotes, and Sunbit financing.',
     trustBullets: [
-      'C-15 Licensed CSLB #1083572',
-      '15 years of journeyman experience',
-      '5.0★ on Thumbtack (34 reviews)',
+      'CSLB C-15 #1083572, licensed, bonded, and insured',
+      '5.0 rated across verified San Diego reviews',
+      'Slab moisture and flatness test on every job',
+      '2 to 3 days for most 1,500 sq ft homes',
+      'Sunbit financing up to $10,000',
     ],
     subServices: [
       { id: 'spc', name: 'Rigid-Core SPC Vinyl', blurb: 'Stone-polymer composite core. The most stable LVP for San Diego slabs and dry-climate temperature swings. Our default whole-home recommendation.' },
@@ -236,22 +238,27 @@ export const SERVICES: Service[] = [
       { label: 'US homes choosing LVP over hardwood (2024 industry data)', value: '40%+', sourceLabel: 'Floor Covering Weekly', sourceUrl: 'https://www.floorcoveringweekly.com' },
       { label: 'Manufacturer flatness spec for SPC vinyl', value: '3/16" over 10 ft', sourceLabel: 'Shaw Industries', sourceUrl: 'https://shawfloors.com' },
     ],
+    // Real Thumbtack reviews that mention vinyl work (same wording as the homepage set), shown
+    // as a static grid. The 3 earlier reviews (Michael R., Anna P., David L.) had no traceable
+    // source and were removed 2026-11-29, same as on the carpet page.
+    reviewsLayout: 'grid',
     reviews: [
-      { name: 'Michael R.', location: 'Encinitas, CA', quote: 'Zelo installed COREtec across our entire downstairs in Encinitas. They ground a low spot in the slab I did not even know was there. Two years later, no gaps, no peaking, no complaints from the dog.' },
-      { name: 'Anna P.', location: 'Pacific Beach, CA', quote: 'A different installer laid click-lock over our uneven slab. It buckled in three months. Zelo came out, ground the slab, and reinstalled with proper material. Night and day.' },
-      { name: 'David L.', location: 'Carlsbad, CA', quote: 'Pet-rated SPC throughout the house. Two big dogs and a kitchen island full of spilled water on a regular basis. The floor still looks brand new after 18 months.' },
+      { name: 'Leah A.', location: 'San Diego, CA', serviceType: 'Carpet to LVP and squeaky subfloor repair', source: 'Thumbtack', date: 'July 2024', quote: 'Endri and team were great to work with. I was nervous about finding an installer who could fix my squeaking subfloors that bothered me for 4 years when replacing carpet with LVP in our main bedroom. Zelo Flooring fixed the subfloor and installed the LVP, and I finally have quiet floors.' },
+      { name: 'Ian R.', location: 'San Diego, CA', serviceType: 'Commercial vinyl floor repair', source: 'Thumbtack', date: 'March 2024', quote: "Endri is a pro, very knowledgeable and straightforward. He repaired someone else's hasty vinyl job and went above and beyond my expectations. I will be using his company in the future." },
+      { name: 'Tatyana M.', location: 'San Diego, CA', serviceType: 'Vinyl and carpet, commercial space', source: 'Thumbtack', date: 'September 2024', quote: 'If you want to get the job done perfectly by people who show up on time, do a great job, keep the site tidy, and give you a reasonable quote, go ahead with these guys. The owner is very pleasant to deal with, timely, and quick.' },
+      { name: 'Darshil S.', location: 'San Diego, CA', serviceType: 'Vinyl floor repair and carpet installation', source: 'Thumbtack', quote: 'Endri did a perfect job fixing my vinyl and installing carpet. He is very responsible and gives attention to every detail. I highly recommend him for any flooring job.' },
     ],
+    // 4 buyer-objection FAQs first (2026-11-29), each with a call CTA in its first 60 words,
+    // then the 3 earlier FAQs that target tracked keywords (luxury vinyl flooring near me,
+    // vinyl tile San Diego, LVP vs hardwood).
     faqs: [
-      { q: 'Do You Have to Remove Existing Flooring Before LVP Goes Down?', a: 'It depends. Sheet vinyl, glue-down vinyl, and most carpet must come up. We can sometimes float a click-lock LVP over very flat ceramic tile if grout lines are tight. Hardwood and laminate must come up. We confirm during the in-home visit.' },
-      { q: 'How Long Does an LVP Install Take in a Typical San Diego Home?', a: 'A 1,000 to 1,500 square foot home is usually two to three days: one day for tear-out and prep, one to two days for install. Slab grinding extends the timeline by half a day to a full day.' },
-      { q: 'Why Does LVP Need Acclimation If It Is Plastic?', a: 'Even rigid-core SPC has thermal expansion. We deliver material 48 hours ahead of install and store it flat in the install room so it reaches stable temperature. Skipping this causes peaking or gapping later.' },
-      { q: 'Will My Click-Lock Floor Squeak or Sound Hollow?', a: 'A flat subfloor and full underlayment contact eliminate hollow spots. Our flatness step prevents low areas. If your slab has a low spot, we patch it before plank goes down rather than letting the floor bridge it.' },
-      { q: 'Can LVP Go in Bathrooms and Kitchens?', a: 'Yes. The plank itself is 100% waterproof. We caulk perimeter expansion gaps with silicone in wet areas. Around toilets we install carefully so water at the wax ring cannot wick under the floor.' },
+      { q: 'How Much Does Vinyl Plank Flooring Installation Cost in San Diego?', a: 'Most San Diego vinyl plank installs run $4 to $9 per square foot for materials and labor, and premium thick SPC lines reach $10 to $16. Call (619) 777-4334 for a free in-home estimate. Slab grinding or self-leveling ($1 to $3 per square foot) and old flooring removal are listed as separate lines in your written quote.' },
+      { q: 'Do You Test the Slab for Moisture and Flatness Before Installing LVP?', a: 'Yes, on every job. Call (619) 777-4334 to book a free estimate. We check flatness with a 10-foot straight edge against the manufacturer spec of 3/16 inch over 10 feet and run a moisture test on the slab, then grind, patch, or self-level before any plank goes down.' },
+      { q: 'What Is the Best Vinyl Plank Flooring for Dogs and Kids?', a: 'A rigid-core SPC or thick WPC plank with at least a 20 mil wear layer. Call (619) 777-4334 and we will bring pet-rated samples to your home. Thin 6 to 12 mil budget planks scratch through from claws and tracked-in beach sand within a few years, while a 20 mil layer typically lasts 15 to 20 years.' },
+      { q: 'How Long Does a Vinyl Plank Installation Take in a San Diego Home?', a: 'A 1,000 to 1,500 square foot home usually takes 2 to 3 days, one for tear-out and prep and one to two for install. Call (619) 777-4334 for the earliest opening. We drop the planks off 48 hours early to acclimate, and slab grinding adds half a day to a full day.' },
       { q: 'Who Installs Luxury Vinyl Flooring Near Me in San Diego?', a: 'If you are searching for luxury vinyl flooring near me, Zelo Flooring is a CSLB-licensed San Diego crew that installs it directly, call (619) 777-4334 for a free in-home estimate. We bring samples to your home, test the slab, and quote prep separately, serving homes from Mira Mesa and La Jolla to Carlsbad, Poway, and Escondido.' },
       { q: 'Do You Install Vinyl Tile in San Diego, or Only Vinyl Plank?', a: 'Both. Vinyl tile (LVT) is the same rigid-core vinyl cut in square or rectangular tiles that look like stone or ceramic, and it is a good fit for bathrooms, entryways, and kitchens. Call (619) 777-4334 for a free estimate. Our guide to LVP vs LVT covers the format differences in detail.' },
-      { q: 'How Much Does Luxury Vinyl Plank Installation Cost in San Diego?', a: 'Most San Diego LVP projects run $4 to $9 per square foot installed, with thicker SPC lines reaching $10 to $16. Call (619) 777-4334 for an exact free estimate. Slab grinding, self-leveling ($1 to $3 per square foot), and old flooring removal are quoted separately so the price you approve is the price you pay.' },
       { q: 'Is LVP Better Than Hardwood for a San Diego Home?', a: 'For kitchens, bathrooms, pets, and slab homes, usually yes. LVP is waterproof and costs roughly half as much installed ($4 to $9 per square foot versus $8 to $15 for hardwood). Hardwood wins on refinishing and resale feel. We lay out both options side by side during the free in-home visit.' },
-      { q: 'How Do I Know If My Slab Needs Grinding?', a: 'We bring a 10-foot straight edge to the consultation. Manufacturers typically require flatness within 3/16 inch over 10 feet. If your slab is out of tolerance, we grind, patch, or self-level. Prep is quoted separately.' },
     ],
     blogSlug: 'vinyl-plank-flooring-cost',
   },

@@ -85,7 +85,7 @@ export const SERVICE_LOCAL_DATA: Record<string, ServiceLocalData> = {
       considerationsH3: 'Slab, Climate, And LVP Choices In San Diego',
       subServicesH2: 'Vinyl Plank and Vinyl Tile Options We Install In San Diego',
       trustH3: 'Local Vinyl Plank Installers In San Diego',
-      reviewsH2: 'Vinyl Plank Stories From San Diego Customers',
+      reviewsH2: 'Verified 5-Star San Diego Vinyl Flooring Reviews',
       faqH2: 'Vinyl Plank Flooring Questions From San Diego Homeowners',
       finalCtaH3: 'Request A Free LVP Quote',
     },
